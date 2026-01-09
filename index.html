@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEO対策コンサルティング by vie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Palette: Cyber Future -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #f8fafc; /* slate-50 */
+            background-image: 
+                radial-gradient(circle at 50% 0%, #1e293b 0%, transparent 70%),
+                radial-gradient(circle at 80% 80%, #1e1b4b 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Noto Sans JP', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(34, 211, 238, 0.3);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+        }
+
+        .bubble-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            height: 400px;
+            max-height: 500px;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        
+        .tab-active {
+            border-bottom: 2px solid #22d3ee; /* cyan-400 */
+            color: #22d3ee;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+        }
+
+        /* Input Styles */
+        .input-dark {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            color: #f8fafc;
+        }
+        .input-dark:focus {
+            border-color: #22d3ee;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+        }
+
+        /* Animations */
+        @keyframes pulse-cyan {
+            0%, 100% { box-shadow: 0 0 5px rgba(34, 211, 238, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.8); }
+        }
+        .pulse-effect {
+            animation: pulse-cyan 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="glass-panel sticky top-0 z-50 border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-fuchsia-400 neon-text" style="font-family: 'Orbitron', sans-serif;">vie <span class="text-xs text-slate-400 font-normal tracking-wider ml-1">MEO CONSULTING</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="scrollToSection('simulation')" class="text-slate-300 hover:text-cyan-400 font-medium transition duration-300">IMPACT</button>
+                    <button onclick="scrollToSection('checklist')" class="text-slate-300 hover:text-cyan-400 font-medium transition duration-300">CORE STRATEGY</button>
+                    <button onclick="scrollToSection('keywords')" class="text-slate-300 hover:text-cyan-400 font-medium transition duration-300">KEYWORDS</button>
+                    <button onclick="scrollToSection('ai-tools')" class="text-fuchsia-300 hover:text-fuchsia-100 font-bold flex items-center bg-fuchsia-900/30 px-3 py-1 rounded-full border border-fuchsia-500/30 hover:border-fuchsia-400 transition">
+                        <span class="mr-1">✨</span> AI ASSIST
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header class="relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="max-w-5xl mx-auto px-4 py-20 text-center relative z-10">
+            <div class="inline-block px-3 py-1 mb-4 border border-cyan-500/50 rounded-full bg-cyan-900/20 text-cyan-400 text-xs tracking-[0.2em] uppercase">Next Gen Marketing</div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                MEO対策コンサルティング<br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-fuchsia-400 neon-text">by vie</span>
+            </h1>
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
+                小顔美容鍼・整体院のための次世代マップ戦略。<br>
+                戦略（Checklist）を実行することで、予測効果（Impact）がリアルタイムに変動します。
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- SECTION 1: Impact Simulator (Dynamic) -->
+        <section id="simulation" class="py-16 bg-slate-900/50 relative border-t border-slate-800">
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-cyan-900/10 to-transparent pointer-events-none"></div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-10 border-b border-slate-800 pb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2">PROJECTED IMPACT</h2>
+                        <p class="text-slate-400">下記の「CORE STRATEGY」実行度に基づく月間予測数値</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-right">
+                        <div class="text-xs text-slate-500 uppercase tracking-widest mb-1">Execution Rate</div>
+                        <div class="flex items-center">
+                            <div class="w-32 h-2 bg-slate-800 rounded-full mr-3 overflow-hidden">
+                                <div id="impact-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-fuchsia-500 transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <span id="impact-progress-text" class="text-2xl font-bold text-cyan-400 font-mono">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Stat Card 1 -->
+                    <div class="glass-panel p-8 rounded-xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                            <svg class="w-16 h-16 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </div>
+                        <div class="text-slate-400 text-sm font-bold tracking-wider uppercase mb-2">Monthly Impressions</div>
+                        <div class="flex items-baseline">
+                            <span id="stat-imp" class="text-4xl md:text-5xl font-bold text-white transition-all duration-500">1,800</span>
+                            <span class="ml-2 text-cyan-400 text-sm font-bold">view</span>
+                        </div>
+                        <div id="stat-imp-delta" class="mt-4 text-xs text-slate-500 font-mono">MAPS & SEARCH</div>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div class="glass-panel p-8 rounded-xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                            <svg class="w-16 h-16 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        </div>
+                        <div class="text-slate-400 text-sm font-bold tracking-wider uppercase mb-2">Conversion Rate</div>
+                        <div class="flex items-baseline">
+                            <span id="stat-rate" class="text-4xl md:text-5xl font-bold text-white transition-all duration-500">0.8%</span>
+                        </div>
+                        <div class="mt-4 text-xs text-slate-500 font-mono">ACTIONS / VIEWS</div>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div class="glass-panel p-8 rounded-xl relative overflow-hidden group border-cyan-500/30">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/20 to-transparent pointer-events-none"></div>
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                            <svg class="w-16 h-16 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <div class="text-cyan-400 text-sm font-bold tracking-wider uppercase mb-2">Est. New Clients</div>
+                        <div class="flex items-baseline">
+                            <span id="stat-visit" class="text-4xl md:text-5xl font-bold text-white transition-all duration-500">2名</span>
+                            <span class="ml-2 text-slate-400 text-sm">/ month</span>
+                        </div>
+                        <div id="stat-revenue" class="mt-4 text-sm text-slate-500 font-bold transition-all duration-500">想定売上増: --</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CORE STRATEGY (Checklist) -->
+        <section id="checklist" class="py-16 bg-slate-900 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10">
+                    <span class="text-cyan-400 font-mono text-xs tracking-widest uppercase mb-2 block">ACTION PLAN</span>
+                    <h2 class="text-3xl font-bold text-white mb-2">CORE STRATEGY</h2>
+                    <p class="text-slate-400">以下のタスクを実行（チェック）すると、上記の予測数値（IMPACT）が向上します。</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex space-x-6 border-b border-slate-800 mb-6 overflow-x-auto">
+                    <button class="pb-2 text-slate-500 hover:text-white tab-active transition whitespace-nowrap" onclick="filterList('all', this)">ALL TASKS</button>
+                    <button class="pb-2 text-slate-500 hover:text-white transition whitespace-nowrap" onclick="filterList('setup', this)">SETUP (初期設定)</button>
+                    <button class="pb-2 text-slate-500 hover:text-white transition whitespace-nowrap" onclick="filterList('visual', this)">VISUAL (写真・動画)</button>
+                    <button class="pb-2 text-slate-500 hover:text-white transition whitespace-nowrap" onclick="filterList('routine', this)">ROUTINE (運用)</button>
+                </div>
+
+                <!-- List Items -->
+                <div id="checklist-container" class="space-y-3">
+                    <!-- Items populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Keyword Matrix -->
+        <section id="keywords" class="py-16 bg-slate-900/50 border-t border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-white mb-2">KEYWORD MATRIX</h2>
+                    <p class="text-slate-400">「悩み」×「解決策」のクロス領域分析。</p>
+                </div>
+                <div class="glass-panel p-4 md:p-6 rounded-xl">
+                    <div class="bubble-wrapper">
+                        <canvas id="keywordChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: AI Tools -->
+        <section id="ai-tools" class="py-20 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-900 via-fuchsia-900/10 to-slate-900 pointer-events-none"></div>
+            
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+                
+                <!-- API Key Input -->
+                <div class="mb-12 p-6 bg-slate-800/60 rounded-xl border border-slate-700 backdrop-blur-sm max-w-3xl mx-auto shadow-lg">
+                    <div class="flex flex-col md:flex-row items-center gap-4">
+                        <div class="flex-grow w-full">
+                            <label for="api-key-input" class="block text-xs font-bold text-cyan-400 mb-1 uppercase tracking-wider">Gemini API Key Setup</label>
+                            <input type="password" id="api-key-input" placeholder="Paste your Google Gemini API Key here" class="w-full input-dark px-4 py-2 rounded text-sm placeholder-slate-600 focus:ring-1 focus:ring-cyan-500">
+                        </div>
+                        <button onclick="saveApiKey()" class="w-full md:w-auto px-6 py-2 bg-slate-700 hover:bg-cyan-600 text-white text-sm font-bold rounded transition whitespace-nowrap border border-slate-600 hover:border-cyan-400">
+                            ACTIVATE
+                        </button>
+                    </div>
+                    <div id="api-status" class="mt-2 text-xs text-center hidden"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- Review Reply -->
+                    <div class="glass-panel rounded-2xl p-1 border-t border-cyan-500/50">
+                        <div class="bg-slate-900/50 p-6 rounded-t-xl border-b border-slate-800 flex justify-between items-center">
+                            <h3 class="text-xl font-bold text-white flex items-center">
+                                <span class="text-cyan-400 mr-3 text-2xl">💬</span> Reply Generator
+                            </h3>
+                            <!-- Mock Import Button -->
+                            <button onclick="mockImportReview()" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-cyan-400 px-2 py-1 rounded border border-slate-700 flex items-center">
+                                <span class="mr-1">↻</span> GBP連携(Demo)
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Review Content</label>
+                            <textarea id="review-input" class="w-full input-dark p-4 rounded-lg mb-4 text-sm min-h-[100px]" placeholder="ここにクチコミを貼り付けるか、右上の「GBP連携(Demo)」を押してください。"></textarea>
+                            <button onclick="generateReviewReply()" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-lg shadow-[0_0_15px_rgba(34,211,238,0.3)] transition flex justify-center items-center group">
+                                <span class="mr-2 group-hover:animate-pulse">⚡</span> GENERATE REPLY
+                            </button>
+                            <div class="mt-6 relative">
+                                <div id="reply-loading" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm flex flex-col items-center justify-center z-10 rounded-lg">
+                                    <div class="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+                                    <span class="text-xs text-cyan-400 font-mono animate-pulse">PROCESSING...</span>
+                                </div>
+                                <div id="reply-output" class="bg-slate-950 p-4 rounded-lg border border-slate-800 text-slate-300 text-sm whitespace-pre-wrap min-h-[120px]">AI生成結果がここに表示されます...</div>
+                                <button onclick="copyToClipboard('reply-output')" class="absolute top-2 right-2 text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded border border-slate-700">COPY</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post Ideas -->
+                    <div class="glass-panel rounded-2xl p-1 border-t border-fuchsia-500/50">
+                        <div class="bg-slate-900/50 p-6 rounded-t-xl border-b border-slate-800">
+                            <h3 class="text-xl font-bold text-white flex items-center">
+                                <span class="text-fuchsia-400 mr-3 text-2xl">💡</span> Content Ideation
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <label class="block text-xs font-bold text-slate-400 mb-2 uppercase">Select Topic (Expanded)</label>
+                            <div class="flex space-x-2 mb-4">
+                                <select id="topic-select" class="flex-grow input-dark p-3 rounded-lg text-sm custom-scroll">
+                                    <optgroup label="人気の悩み (Face)">
+                                        <option value="小顔矯正・リフトアップ">小顔矯正・リフトアップ</option>
+                                        <option value="エラ張り・食いしばり">エラ張り・食いしばり改善</option>
+                                        <option value="顔の歪み・左右差">顔の歪み・左右差</option>
+                                        <option value="たるみ・ほうれい線">たるみ・ほうれい線ケア</option>
+                                        <option value="目の疲れ・眼精疲労">目の疲れ・眼精疲労</option>
+                                        <option value="二重あご・フェイスライン">二重あご・フェイスライン</option>
+                                        <option value="むくみ・顔の大きさ">朝のむくみ・顔の大きさ</option>
+                                    </optgroup>
+                                    <optgroup label="人気の悩み (Body)">
+                                        <option value="猫背・姿勢改善">猫背・巻き肩・姿勢改善</option>
+                                        <option value="骨盤矯正・産後ケア">骨盤矯正・産後ダイエット</option>
+                                        <option value="首こり・ストレートネック">首こり・ストレートネック</option>
+                                        <option value="冷え性・代謝アップ">冷え性・代謝アップ</option>
+                                        <option value="自律神経の乱れ・不眠">自律神経の乱れ・不眠</option>
+                                    </optgroup>
+                                    <optgroup label="イベント・季節">
+                                        <option value="結婚式前のブライダルケア">結婚式前のブライダルケア</option>
+                                        <option value="同窓会・撮影前の駆け込み">同窓会・撮影前の駆け込み</option>
+                                        <option value="季節の変わり目の肌荒れ">季節の変わり目の肌荒れ</option>
+                                        <option value="夏のエアコン冷え">夏のエアコン冷え対策</option>
+                                        <option value="冬の乾燥・血行不良">冬の乾燥・血行不良</option>
+                                        <option value="新生活の疲れ">新生活・環境変化の疲れ</option>
+                                    </optgroup>
+                                    <optgroup label="施術・知識">
+                                        <option value="美容鍼の効果と安全性">美容鍼の効果と安全性（痛くない？）</option>
+                                        <option value="鍼の電気パルスについて">電気を流す美容鍼の効果</option>
+                                        <option value="通う頻度・メンテナンス">通う頻度・メンテナンスの重要性</option>
+                                        <option value="男性の美容鍼・小顔">メンズ美容鍼・小顔矯正</option>
+                                    </optgroup>
+                                </select>
+                                <button onclick="generatePostIdeas()" class="bg-fuchsia-700 hover:bg-fuchsia-600 text-white font-bold px-6 rounded-lg shadow-[0_0_15px_rgba(217,70,239,0.3)] transition">
+                                    GO
+                                </button>
+                            </div>
+
+                            <div class="mt-6 relative">
+                                <div id="ideas-loading" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm flex flex-col items-center justify-center z-10 rounded-lg">
+                                    <div class="w-8 h-8 border-2 border-fuchsia-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+                                    <span class="text-xs text-fuchsia-400 font-mono animate-pulse">ANALYZING TRENDS...</span>
+                                </div>
+                                <div id="ideas-output" class="bg-slate-950 p-4 rounded-lg border border-slate-800 text-slate-300 text-sm space-y-4 min-h-[200px] overflow-y-auto custom-scroll">
+                                    <p class="text-slate-600 italic">トピックを選択してGOを押してください。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-slate-950 border-t border-slate-900 py-12">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <div class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-fuchsia-400 mb-4" style="font-family: 'Orbitron', sans-serif;">vie</div>
+                <div class="text-[10px] text-slate-600">
+                    © 2024 MEO Strategy Guide by vie.
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- DATA & CONFIG ---
+
+        // Checklist Items (Expanded)
+        const checklistItems = [
+            { id: 1, text: "Googleビジネスプロフィールのオーナー権限確認", category: "setup", checked: false },
+            { id: 2, text: "カテゴリを「鍼灸院」「美容」関連に最適化", category: "setup", checked: false },
+            { id: 3, text: "院内・パウダールームの高画質写真を10枚以上UP", category: "visual", checked: false },
+            { id: 4, text: "施術メニューに「小顔」「美肌」等のキーワードを含める", category: "setup", checked: false },
+            { id: 5, text: "クチコミ依頼用のQRコードをPOPにして配置", category: "setup", checked: false },
+            { id: 6, text: "週1回、施術のBefore/After写真を投稿（最新情報）", category: "routine", checked: false },
+            { id: 7, text: "クチコミへの返信（24時間以内、キーワード入り）", category: "routine", checked: false },
+            { id: 8, text: "インスタのストーリーズでマップへのクチコミを紹介", category: "visual", checked: false },
+            { id: 9, text: "「地域名 + 美容鍼」で検索順位を週1回チェック", category: "routine", checked: false },
+            { id: 10, text: "Q&Aセクションに「よくある質問」を3つ追加", category: "setup", checked: false },
+            { id: 11, text: "ウェブサイト（HP）にGoogleマップを埋め込む", category: "setup", checked: false },
+            { id: 12, text: "他ポータルサイト（エキテン等）とNAP情報を統一", category: "setup", checked: false }
+        ];
+
+        // Metrics Configuration
+        const BASELINE = { imp: 1800, rate: 0.8, visit: 2 };
+        const TARGET = { imp: 8500, rate: 3.5, visit: 15 };
+        const REVENUE_PER_CLIENT = 10000; // 平均単価
+
+        // Keyword Bubble Data
+        const keywordData = [
+            { x: 90, y: 90, r: 15, label: "地域名 + 整体", type: "high", desc: "激戦区。大手チェーン強し。" },
+            { x: 85, y: 80, r: 12, label: "地域名 + 小顔矯正", type: "high", desc: "人気ワード。差別化が必要。" },
+            { x: 40, y: 70, r: 14, label: "地域名 + 美容鍼", type: "opportunity", desc: "単価が高く、探している人の本気度が高い。" },
+            { x: 30, y: 50, r: 10, label: "地域名 + リフトアップ", type: "niche", desc: "40代以降のターゲットに刺さる。" },
+            { x: 25, y: 40, r: 8, label: "地域名 + エラ張り", type: "niche", desc: "悩み特化。成約率が極めて高い。" },
+            { x: 50, y: 60, r: 11, label: "地域名 + 骨盤矯正", type: "opportunity", desc: "産後・スタイル改善層。" },
+            { x: 20, y: 30, r: 9, label: "地域名 + 結婚式 美容", type: "niche", desc: "ブライダル需要。セット売りしやすい。" }
+        ];
+
+        // --- INITIALIZATION ---
+
+        let keywordChartInstance = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initKeywordChart();
+            filterList('all');
+            
+            // Check for saved API Key
+            const savedKey = localStorage.getItem('gemini_api_key');
+            if(savedKey) {
+                document.getElementById('api-key-input').value = savedKey;
+                document.getElementById('api-status').innerHTML = '<span class="text-cyan-400">● KEY LOADED</span>';
+                document.getElementById('api-status').classList.remove('hidden');
+            }
+
+            // Initial calculation
+            calculateImpact();
+        });
+
+        // --- DYNAMIC IMPACT CALCULATION ---
+
+        function calculateImpact() {
+            const totalItems = checklistItems.length;
+            const checkedItems = checklistItems.filter(i => i.checked).length;
+            const progress = checkedItems / totalItems; // 0.0 to 1.0
+
+            // Calculate values linearly between Baseline and Target based on progress
+            const currentImp = Math.round(BASELINE.imp + ((TARGET.imp - BASELINE.imp) * progress));
+            const currentRate = (BASELINE.rate + ((TARGET.rate - BASELINE.rate) * progress)).toFixed(1);
+            const currentVisit = Math.round(BASELINE.visit + ((TARGET.visit - BASELINE.visit) * progress));
+            
+            // Revenue Calculation
+            const addedClients = currentVisit - BASELINE.visit;
+            const addedRevenue = addedClients * REVENUE_PER_CLIENT;
+
+            // UI Updates
+            animateValue("stat-imp", currentImp.toLocaleString());
+            animateValue("stat-rate", currentRate + "%");
+            animateValue("stat-visit", currentVisit + "名");
+            
+            const revenueEl = document.getElementById('stat-revenue');
+            if (addedRevenue > 0) {
+                revenueEl.innerText = `想定売上増: +¥${addedRevenue.toLocaleString()}`;
+                revenueEl.className = "mt-4 text-sm text-fuchsia-400 font-bold neon-text";
+            } else {
+                revenueEl.innerText = "想定売上増: --";
+                revenueEl.className = "mt-4 text-sm text-slate-500";
+            }
+
+            // Progress Bar Update
+            const percentStr = Math.round(progress * 100) + "%";
+            document.getElementById('impact-progress-bar').style.width = percentStr;
+            document.getElementById('impact-progress-text').innerText = percentStr;
+        }
+
+        function animateValue(id, endValueStr) {
+            const obj = document.getElementById(id);
+            if(obj.innerText !== endValueStr) {
+                obj.style.opacity = 0.5;
+                setTimeout(() => {
+                    obj.innerText = endValueStr;
+                    obj.style.opacity = 1;
+                }, 150);
+            }
+        }
+
+        // --- CHECKLIST LOGIC ---
+        function filterList(filter, btnElement) {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+
+            if (btnElement) {
+                document.querySelectorAll('#checklist button').forEach(b => b.classList.remove('tab-active'));
+                btnElement.classList.add('tab-active');
+            }
+
+            const filteredItems = filter === 'all' 
+                ? checklistItems 
+                : checklistItems.filter(i => i.category === filter);
+
+            filteredItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "flex items-center p-3 rounded-lg border border-slate-800 bg-slate-800/50 hover:bg-slate-800 transition group";
+                div.innerHTML = `
+                    <input type="checkbox" id="check-${item.id}" 
+                           class="w-5 h-5 accent-cyan-500 bg-slate-900 border-slate-600 rounded cursor-pointer"
+                           ${item.checked ? 'checked' : ''} 
+                           onchange="toggleCheck(${item.id})">
+                    <label for="check-${item.id}" class="flex-grow cursor-pointer ml-3 ${item.checked ? 'line-through text-slate-500' : 'text-slate-300 group-hover:text-cyan-100'} transition select-none">
+                        ${item.text}
+                    </label>
+                    <span class="text-[10px] px-2 py-0.5 rounded border ${getCategoryClass(item.category)}">
+                        ${getCategoryLabel(item.category)}
+                    </span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleCheck(id) {
+            const item = checklistItems.find(i => i.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                
+                // Update UI Style immediately
+                const label = document.querySelector(`label[for="check-${id}"]`);
+                if (label) {
+                    if (item.checked) {
+                        label.classList.add('line-through', 'text-slate-500');
+                        label.classList.remove('text-slate-300', 'group-hover:text-cyan-100');
+                    } else {
+                        label.classList.remove('line-through', 'text-slate-500');
+                        label.classList.add('text-slate-300', 'group-hover:text-cyan-100');
+                    }
+                }
+                
+                // Recalculate Impact
+                calculateImpact();
+            }
+        }
+
+        function getCategoryLabel(cat) {
+            if (cat === 'setup') return 'SETUP';
+            if (cat === 'routine') return 'ROUTINE';
+            return 'VISUAL';
+        }
+
+        function getCategoryClass(cat) {
+            if (cat === 'setup') return 'border-blue-500/30 text-blue-400 bg-blue-900/20';
+            if (cat === 'routine') return 'border-cyan-500/30 text-cyan-400 bg-cyan-900/20';
+            return 'border-fuchsia-500/30 text-fuchsia-400 bg-fuchsia-900/20';
+        }
+
+        // --- CHART FUNCTION ---
+        function initKeywordChart() {
+            const ctx = document.getElementById('keywordChart').getContext('2d');
+            
+            const datasets = keywordData.map(k => ({
+                label: k.label,
+                data: [{x: k.x, y: k.y, r: k.r}],
+                backgroundColor: k.type === 'high' ? 'rgba(100, 116, 139, 0.5)' : 
+                                 k.type === 'opportunity' ? 'rgba(34, 211, 238, 0.6)' : 'rgba(232, 121, 249, 0.6)', 
+                borderColor: k.type === 'high' ? '#94a3b8' : 
+                             k.type === 'opportunity' ? '#22d3ee' : '#e879f9',
+                borderWidth: 1,
+                desc: k.desc
+            }));
+
+            keywordChartInstance = new Chart(ctx, {
+                type: 'bubble',
+                data: { datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const item = context.dataset;
+                                    return [`KW: ${item.label}`, `Point: ${item.desc}`];
+                                }
+                            },
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleColor: '#22d3ee',
+                            bodyColor: '#e2e8f0',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: '競合性 (右＝激戦)', color: '#94a3b8' },
+                            min: 0, max: 100,
+                            grid: { color: '#334155' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        y: {
+                            title: { display: true, text: '検索ボリューム', color: '#94a3b8' },
+                            min: 0, max: 100,
+                            grid: { color: '#334155' },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- GEMINI API INTEGRATION & MOCK ---
+        
+        function mockImportReview() {
+            const mockReview = "先日はありがとうございました。小顔矯正は初めてでしたが、エラ張りが気にならなくなり驚きました！お店の雰囲気も素敵で、リラックスして施術を受けられました。また来月お願いします。";
+            
+            const textarea = document.getElementById('review-input');
+            textarea.value = "【GBP連携より取得中...】";
+            textarea.disabled = true;
+            
+            setTimeout(() => {
+                textarea.value = mockReview;
+                textarea.disabled = false;
+                // Add flash effect
+                textarea.classList.add('pulse-effect');
+                setTimeout(() => textarea.classList.remove('pulse-effect'), 500);
+            }, 800);
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            if(key) {
+                localStorage.setItem('gemini_api_key', key);
+                document.getElementById('api-status').innerHTML = '<span class="text-cyan-400">● ACTIVATED & SAVED</span>';
+                document.getElementById('api-status').classList.remove('hidden');
+            } else {
+                alert("Please enter a valid API Key.");
+            }
+        }
+
+        async function callGeminiAPI(prompt, outputId, loadingId) {
+            const loadingEl = document.getElementById(loadingId);
+            const outputEl = document.getElementById(outputId);
+            
+            let apiKey = document.getElementById('api-key-input').value.trim();
+            if (!apiKey) apiKey = localStorage.getItem('gemini_api_key');
+
+            if (!apiKey) {
+                alert("Gemini APIキーを設定してください。");
+                document.getElementById('ai-tools').scrollIntoView({behavior: 'smooth'});
+                return null;
+            }
+
+            loadingEl.classList.remove('hidden');
+            outputEl.classList.add('opacity-30', 'blur-sm');
+
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error?.message || `HTTP Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                loadingEl.classList.add('hidden');
+                outputEl.classList.remove('opacity-30', 'blur-sm');
+
+                if (generatedText) {
+                    return generatedText;
+                } else {
+                    throw new Error("No content generated");
+                }
+
+            } catch (error) {
+                loadingEl.classList.add('hidden');
+                outputEl.classList.remove('opacity-30', 'blur-sm');
+                outputEl.innerHTML = `<span class="text-rose-500 font-bold">ERROR:</span> <span class="text-slate-400">${error.message}</span>`;
+                console.error("Gemini API Error:", error);
+                return null;
+            }
+        }
+
+        async function generateReviewReply() {
+            const input = document.getElementById('review-input').value;
+            if (!input.trim()) return;
+
+            const prompt = `あなたは「小顔美容鍼・整体院 vie」の院長です。以下のクチコミに対し、返信を作成してください。
+            
+            条件:
+            1. 「美しさ」「変化」を共有できた喜びを伝える。
+            2. 施術の効果（リフトアップ、歪み改善など）に関連するキーワードを自然に含める。
+            3. 次回の提案（メンテナンス期間など）をさりげなく添える。
+            4. 文体は上品かつ親しみやすく（エレガント＆フレンドリー）。
+            5. 文字数は200文字程度。
+
+            クチコミ内容:
+            "${input}"`;
+
+            const result = await callGeminiAPI(prompt, 'reply-output', 'reply-loading');
+            if (result) {
+                document.getElementById('reply-output').innerText = result;
+            }
+        }
+
+        async function generatePostIdeas() {
+            const topic = document.getElementById('topic-select').value;
+            
+            const prompt = `「小顔美容鍼・整体院」のGoogleビジネスプロフィール（MEO）投稿ネタを3つ提案してください。
+            テーマ: 「${topic}」
+            ターゲット: 30代〜40代の美意識が高い女性。
+            
+            出力形式:
+            【アイデア1】
+            タイトル: (興味を惹くキャッチコピー)
+            本文案: (要約)
+            
+            【アイデア2】...
+            
+            ※絵文字を適度に使用し、インスタグラムのような華やかさを意識してください。`;
+
+            const result = await callGeminiAPI(prompt, 'ideas-output', 'ideas-loading');
+            if (result) {
+                const formatted = result.replace(/【アイデア(\d+)】/g, '<strong class="text-fuchsia-400 block mt-4 border-b border-fuchsia-900 pb-1 text-lg">💡 IDEA $1</strong>')
+                                        .replace(/タイトル:/g, '<span class="font-bold text-cyan-400">TITLE:</span>')
+                                        .replace(/本文案:/g, '<br><span class="font-bold text-cyan-400">BODY:</span>');
+                document.getElementById('ideas-output').innerHTML = formatted;
+            }
+        }
+
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            if(!text) return;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector(`button[onclick="copyToClipboard('${elementId}')"]`);
+                const originalText = btn.innerText;
+                btn.innerText = "COPIED!";
+                btn.classList.add('bg-cyan-600', 'text-white');
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('bg-cyan-600', 'text-white');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+        
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
